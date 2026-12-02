@@ -60,7 +60,7 @@ const products = [
     url: "https://torchxsuite.com/spark/",
   },
   {
-    title: "TorchX People",
+    title: "TorchX Peple",
     text: "Meetings and people collaboration made easy.",
     logo: peopleLogo,
     url: "https://torchxsuite.com/sync/",
