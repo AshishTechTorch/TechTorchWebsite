@@ -8,8 +8,8 @@ import {
   MessageCircle,
   Package,
   CreditCard,
-  Zap,
-  RefreshCw,
+  MessagesSquare,
+  UserCheck,
   ArrowRight,
 } from "lucide-react";
 
@@ -54,15 +54,15 @@ const products = [
     url: SITE,
   },
   {
-    title: "TorchX Spark",
-    text: "Fast ideas and tools to get you moving.",
-    Icon: Zap,
+    title: "TorchX Convs",
+    text: "Team chat and conversations in one place.",
+    Icon: MessagesSquare,
     url: "https://torchxsuite.com/spark/",
   },
   {
-    title: "TorchX Sync",
-    text: "Keep your systems and data connected.",
-    Icon: RefreshCw,
+    title: "TorchX People",
+    text: "Meetings and people collaboration made easy.",
+    Icon: UserCheck,
     url: "https://torchxsuite.com/sync/",
   },
 ];

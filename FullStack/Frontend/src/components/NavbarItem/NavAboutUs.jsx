@@ -188,9 +188,14 @@ function NavAboutUs() {
                     </span>
 
                     <span className="min-w-0 flex-1">
+                      {/* Same font as the Products cards: Plus Jakarta 16px / semibold */}
                       <span
                         className="flex items-center justify-between gap-2 font-plus-jakarta text-[16px] font-semibold text-gray-900 group-hover:text-[#8a1538]"
-                        style={{ whiteSpace: "normal" }}
+                        style={{
+                          fontSize: "16px",
+                          fontWeight: 600,
+                          whiteSpace: "normal",
+                        }}
                       >
                         {title}
                         <ArrowRight
@@ -198,9 +203,13 @@ function NavAboutUs() {
                           className="shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                         />
                       </span>
+                      {/* Same font as the Products cards: Inter 13px / 1.5, max 2 lines */}
                       <span
                         className="mt-1 block font-inter text-[13px] leading-[1.5] text-gray-500"
                         style={{
+                          fontSize: "13px",
+                          fontWeight: 400,
+                          lineHeight: 1.5,
                           whiteSpace: "normal",
                           overflowWrap: "break-word",
                           display: "-webkit-box",

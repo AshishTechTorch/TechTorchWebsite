@@ -170,7 +170,7 @@ function NavIndustries() {
         >
           <div className="px-[6%] py-12">
             {/* ================= INDUSTRY CARDS ================= */}
-            <div className="max-w-[920px]">
+            <div className="min-w-0 max-w-[920px]">
               <p className="m-0 mb-2 text-[11px] font-bold uppercase tracking-[0.14em] text-[#8a1538]">
                 Industries
               </p>
@@ -181,13 +181,14 @@ function NavIndustries() {
                 Technology shaped around how your industry works.
               </p>
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              {/* minmax(0,1fr) columns: cards can never grow past their column */}
+              <div className="grid gap-4 sm:grid-cols-[repeat(2,minmax(0,1fr))]">
                 {industries.map(({ title, text, Icon }) => (
                   <Link
                     key={title}
                     to={routeFor(title)}
                     onClick={handleLinkClick}
-                    className="group flex items-start gap-4 rounded-xl border border-gray-100 
+                    className="group flex min-w-0 items-start gap-4 rounded-xl border border-gray-100 
                     bg-white p-5 no-underline transition-all duration-200 
                     hover:border-[#8a1538]/30 hover:bg-[#fdf5f8] hover:shadow-md"
                   >
@@ -196,14 +197,30 @@ function NavIndustries() {
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <span className="flex items-center justify-between gap-2 font-plus-jakarta text-[16px] font-semibold text-gray-900 group-hover:text-[#8a1538]">
+                      <span
+                        className="flex items-center justify-between gap-2 font-plus-jakarta text-[16px] font-semibold text-gray-900 group-hover:text-[#8a1538]"
+                        style={{ fontSize: "16px", fontWeight: 600, whiteSpace: "normal" }}
+                      >
                         {title}
                         <ArrowRight
                           size={16}
                           className="shrink-0 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                         />
                       </span>
-                      <span className="mt-1 block font-inter text-[13px] leading-[1.5] text-gray-500">
+                      <span
+                        className="mt-1 block font-inter text-[13px] leading-[1.5] text-gray-500"
+                        style={{
+                          fontSize: "13px",
+                          fontWeight: 400,
+                          lineHeight: 1.5,
+                          whiteSpace: "normal",
+                          overflowWrap: "break-word",
+                          display: "-webkit-box",
+                          WebkitLineClamp: 2,
+                          WebkitBoxOrient: "vertical",
+                          overflow: "hidden",
+                        }}
+                      >
                         {text}
                       </span>
                     </span>
