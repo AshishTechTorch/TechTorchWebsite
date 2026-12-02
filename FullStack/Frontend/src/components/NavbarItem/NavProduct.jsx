@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useState, useRef, useEffect, useCallback } from "react";
 import megaImage from "../../assets/image1.webp";
+import convsLogo from "../../assets/convs.svg";
+import peopleLogo from "../../assets/people.svg";
 import {
   Users,
   Wallet,
@@ -8,8 +10,6 @@ import {
   MessageCircle,
   Package,
   CreditCard,
-  MessagesSquare,
-  UserCheck,
   ArrowRight,
 } from "lucide-react";
 
@@ -56,13 +56,13 @@ const products = [
   {
     title: "TorchX Convs",
     text: "Team chat and conversations in one place.",
-    Icon: MessagesSquare,
+    logo: convsLogo,
     url: "https://torchxsuite.com/spark/",
   },
   {
     title: "TorchX People",
     text: "Meetings and people collaboration made easy.",
-    Icon: UserCheck,
+    logo: peopleLogo,
     url: "https://torchxsuite.com/sync/",
   },
 ];
@@ -168,7 +168,7 @@ function NavProduct() {
               </p>
 
               <div className="grid gap-4 sm:grid-cols-2">
-                {products.map(({ title, text, Icon, url }) => (
+                {products.map(({ title, text, Icon, logo, url }) => (
                   <a
                     key={title}
                     href={url}
@@ -184,7 +184,16 @@ function NavProduct() {
                     hover:border-[#8a1538]/30 hover:bg-[#fdf5f8] hover:shadow-md"
                   >
                     <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#fdf0f6] text-[#8a1538]">
-                      <Icon size={20} strokeWidth={1.7} />
+                      {logo ? (
+                        <img
+                          src={logo}
+                          alt=""
+                          className="h-6 w-6 object-contain"
+                          style={{ maxWidth: "none" }}
+                        />
+                      ) : (
+                        <Icon size={20} strokeWidth={1.7} />
+                      )}
                     </span>
 
                     <span className="min-w-0 flex-1">
