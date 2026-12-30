@@ -16,6 +16,13 @@ const IMAGES = {
   building: "/PartnersEcosystem3.webp",
 };
 
+const UPBUSINESS = {
+  profile:
+    "https://upbusinessco.com/companies/techtorch-solutions-private-limited/",
+  badge:
+    "https://upbusinessco.com/badge/techtorch-solutions-private-limited.png",
+};
+
 const OPPORTUNITIES = [
   {
     icon: Cloud,
@@ -61,6 +68,24 @@ const BENEFITS = [
     title: "Professional Relationships",
     description:
       "Build partnerships grounded in transparency, accountability, and mutual value.",
+  },
+];
+
+const PROFILE_POINTS = [
+  {
+    icon: ShieldCheck,
+    title: "Verified Partner badge",
+    description: "Our badge links directly to the TechTorch profile on UpBusiness.",
+  },
+  {
+    icon: Link2,
+    title: "One click to our profile",
+    description: "The profile opens in a new tab, so you keep your place on this page.",
+  },
+  {
+    icon: UsersRound,
+    title: "Start a conversation",
+    description: "Once you know us a little better, send your partnership enquiry below.",
   },
 ];
 
@@ -199,6 +224,71 @@ export default function PartnersEcosystem() {
         </div>
       </section>
 
+      {/* ================= UPBUSINESS BADGE ================= */}
+      <section className={`bg-[#faf9f4] ${SECTION_Y} ${PAGE_X}`}>
+        <div className="grid min-w-0 grid-cols-1 items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <h2 className="text-[28px] font-extrabold leading-tight tracking-tight sm:text-[34px] lg:text-[40px]">
+              Find TechTorch Solutions on UpBusiness
+            </h2>
+            <p className="mt-5 max-w-[560px] text-[14px] leading-relaxed text-[#5b6b80] sm:text-[15px]">
+              Choosing a technology partner starts with knowing who you are
+              working with. Our UpBusiness company profile gives you another
+              place to learn about TechTorch Solutions before you get in touch.
+            </p>
+
+            <dl className="mt-8 max-w-[560px] divide-y divide-[#e7d9df] border-y border-[#e7d9df]">
+              {PROFILE_POINTS.map(({ icon: Icon, title, description }) => (
+                <div key={title} className="flex gap-4 py-4">
+                  <Icon size={22} className="mt-0.5 shrink-0 text-[#b31962]" />
+                  <div>
+                    <dt className="text-[15px] font-bold">{title}</dt>
+                    <dd className="mt-1 text-[14px] leading-relaxed text-[#5b6b80]">
+                      {description}
+                    </dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="rounded-[28px] bg-gradient-to-br from-[#d9b97a] via-[#f3e4c2] to-[#b8934f] p-[2px] shadow-[0_30px_60px_-25px_rgba(75,0,33,0.45)]">
+            <div className="flex flex-col items-center rounded-[26px] bg-white px-6 py-10 text-center sm:px-10 sm:py-14">
+              <ShieldCheck size={44} strokeWidth={1.5} className="text-[#730042]" />
+              <p className="mt-4 text-[20px] font-extrabold leading-snug sm:text-[24px]">
+                TechTorch Solutions Private Limited
+              </p>
+              <span className="my-6 h-px w-20 bg-[#d9b97a]" />
+
+              <a
+                href={UPBUSINESS.profile}
+                target="_blank"
+                rel="noopener"
+                className="inline-flex rounded-2xl p-3 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#730042] motion-reduce:transform-none"
+              >
+                <img
+                  loading="lazy"
+                  decoding="async"
+                  src={UPBUSINESS.badge}
+                  alt="Verified Partner on UpBusiness"
+                  width="192"
+                  height="69"
+                />
+              </a>
+
+              <a
+                href={UPBUSINESS.profile}
+                target="_blank"
+                rel="noopener"
+                className="mt-6 inline-flex min-h-[46px] items-center gap-2.5 rounded-md bg-[#730042] px-6 text-[13px] font-bold text-white transition-colors hover:bg-[#59002d]"
+              >
+                View our UpBusiness profile <ArrowRight size={18} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ================= CTA + FORM ================= */}
       <section
         id="partner-enquiry"
@@ -245,7 +335,7 @@ export default function PartnersEcosystem() {
             <img loading="lazy" decoding="async"
               src={IMAGES.building}
               alt="Modern illuminated corporate office building"
-              className="h-[180px] w-full max-w-full object-cover object-[58%_center] sm:h-full sm:min-h-[320px] lg:min-h-[420px]"
+              className="pe-form-image h-[180px] w-full max-w-full object-cover object-[58%_center] sm:h-full sm:min-h-[320px] lg:min-h-[420px]"
             />
 
             <form onSubmit={handleSubmit} className="p-5 sm:p-6 lg:p-8">
@@ -368,7 +458,7 @@ export default function PartnersEcosystem() {
             object-position: center;
           }
 
-          .partners-ecosystem-page > section:nth-of-type(5) > div > div:nth-child(2) > img {
+          .partners-ecosystem-page .pe-form-image {
             width: 100%;
             height: 180px;
             object-fit: cover;
@@ -393,7 +483,7 @@ export default function PartnersEcosystem() {
             object-position: center;
           }
 
-          .partners-ecosystem-page > section:nth-of-type(5) > div > div:nth-child(2) > img {
+          .partners-ecosystem-page .pe-form-image {
             min-height: 320px;
             height: 100%;
             object-fit: cover;
@@ -412,7 +502,7 @@ export default function PartnersEcosystem() {
             object-position: center;
           }
 
-          .partners-ecosystem-page > section:nth-of-type(5) > div > div:nth-child(2) > img {
+          .partners-ecosystem-page .pe-form-image {
             min-height: 420px;
             height: 100%;
             object-fit: cover;
